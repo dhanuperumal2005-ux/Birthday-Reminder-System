@@ -1,4 +1,5 @@
-﻿"use strict";
+﻿
+"use strict";
 
 const STORAGE_KEY = "birthdayHub.birthdays.v1";
 const $ = (id) => document.getElementById(id);
@@ -387,6 +388,8 @@ function addOrUpdateBirthday(event) {
   }
 
   const selected = parseDate(date);
+  selected.setHours(0, 0, 0, 0);
+
   const today = todayDate();
 
   if (selected > today) {
@@ -462,8 +465,30 @@ function handleListClick(event) {
   }
 }
 
+// Request permission for birthday notifications.
+function requestNotifications() {
+  if (!("Notification" in window)) {
+    showToast("This browser does not support notifications.");
+    return;
+  }
+
+  if (Notification.permission === "granted") {
+    showToast("Notifications are already enabled.");
+    checkBirthdayNotifications();
+    return;
+  }
+
+  Notification.requestPermission().then(permission => {
+    if (permission === "granted") {
+      showToast("Notifications enabled successfully!");
+      checkBirthdayNotifications();
+    } else {
+      showToast("Notification permission was not granted.");
+    }
+  });
+}
+
 // Check birthdays when the app is opened.
-// Notifications require permission granted previously.
 function checkBirthdayNotifications() {
   if (!("Notification" in window)) return;
 
@@ -486,6 +511,7 @@ function checkBirthdayNotifications() {
 
 // Connect dashboard buttons.
 $("addBirthdayTop").addEventListener("click", () => openModal());
+$("notificationButton").addEventListener("click", requestNotifications);
 $("bannerAdd").addEventListener("click", () => openModal());
 
 $("closeModal").addEventListener("click", closeModal);
