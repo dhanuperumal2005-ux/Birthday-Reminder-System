@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Birthday Hub | Smart Birthday Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Birthday Hub home">
+        <span class="brand-mark">✦</span>
+        <span>birthday<span class="brand-accent">hub</span><small>MAKE EVERY DAY COUNT</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation">
+        <a class="nav-link active" href="#dashboard"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#birthdays"><span>♡</span> All birthdays</a>
+        <a class="nav-link" href="#upcoming"><span>◷</span> Upcoming</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">YOUR SPACE</div>
+        <div class="tip-card">
+          <span class="tip-icon">✧</span>
+          <strong>Never miss a moment</strong>
+          <p>Keep the people you care about close, one birthday at a time.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">BH</div>
+          <div><strong>Birthday Hub</strong><small>Personal workspace</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow" id="todayLabel">YOUR PERSONAL BIRTHDAY PLANNER</div>
+          <h1>Good day<span class="heading-period">.</span></h1>
+          <p class="subtitle">A little reminder can make someone's whole day.</p>
+        </div>
+        <button class="primary-button" id="addBirthdayTop"><span>＋</span> Add birthday</button>
+      </header>
+
+      <section class="welcome-banner">
+        <div class="banner-copy">
+          <span class="banner-kicker">THE ART OF REMEMBERING</span>
+          <h2>Make every birthday<br><em>feel special.</em></h2>
+          <p>Your thoughtful reminders start here. Keep every important date in one beautiful place.</p>
+          <button class="banner-button" id="bannerAdd">＋ Add someone special</button>
+        </div>
+        <div class="banner-art" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="gift">🎁</div><div class="balloon balloon-one">🎈</div><div class="balloon balloon-two">🎈</div>
+          <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Birthday statistics">
+        <article class="stat-card"><div class="stat-top"><span>Total birthdays</span><span class="stat-icon violet">♡</span></div><strong id="totalCount">0</strong><small>People in your circle</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Coming this month</span><span class="stat-icon blue">◷</span></div><strong id="monthCount">0</strong><small>Dates to look forward to</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Next celebration</span><span class="stat-icon gold">✦</span></div><strong class="next-stat" id="nextCountdown">—</strong><small id="nextName">Add a birthday to begin</small></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel birthday-panel" id="birthdays">
+          <div class="panel-heading">
+            <div><div class="eyebrow">YOUR PEOPLE</div><h2>Birthday list</h2></div>
+            <span class="count-pill" id="listCount">0 saved</span>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search a name..." aria-label="Search birthdays"></label>
+            <select id="monthFilter" aria-label="Filter by month"><option value="all">All months</option></select>
+          </div>
+          <div class="birthday-list" id="birthdayList">
+            <div class="empty-state"><div class="empty-icon">🎂</div><strong>Your birthday list is waiting</strong><p>Add your first birthday to get started.</p><button class="text-button" id="emptyAdd">＋ Add a birthday</button></div>
+          </div>
+        </div>
+
+        <aside class="panel upcoming-panel" id="upcoming">
+          <div class="panel-heading"><div><div class="eyebrow">DON'T FORGET</div><h2>Coming up</h2></div><span class="calendar-icon">▦</span></div>
+          <p class="panel-description">The next celebrations on your calendar.</p>
+          <div id="upcomingList" class="upcoming-list"><div class="mini-empty">Your upcoming birthdays will appear here.</div></div>
+          <div class="reminder-note"><span>✧</span><p><strong>A thoughtful tip</strong><br>Reach out a little early to make their day even more special.</p></div>
+        </aside>
+      </section>
+      <footer>Made with <span>♥</span> for the people who matter. <span class="footer-right">BIRTHDAY HUB · 1.0</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="birthdayModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">A NEW REASON TO CELEBRATE</div><h2 id="modalTitle">Add a birthday</h2></div><button class="icon-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="birthdayForm">
+        <input type="hidden" id="birthdayId">
+        <label>Full name<input id="personName" type="text" maxlength="60" placeholder="e.g. Alex Morgan" required></label>
+        <label>Date of birth<input id="birthDate" type="date" required></label>
+        <label>Relationship <select id="relationship"><option>Friend</option><option>Family</option><option>Colleague</option><option>Other</option></select></label>
+        <label>Notes <textarea id="personNotes" rows="2" maxlength="180" placeholder="Gift ideas, favourite things, or a little note..."></textarea></label>
+        <div class="form-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button" id="saveButton">Save birthday <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
