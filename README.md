@@ -1,4 +1,5 @@
-# Birthday Hub 🎂
+# Birthday Hub 
+
 
 **Smart Birthday Management & Reminder System** — a four-member team project built with HTML, CSS and JavaScript.
 
